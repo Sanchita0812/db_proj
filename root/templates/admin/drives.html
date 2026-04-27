@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>All Placement Drives</h2>
+
+<div class="card" style="margin-top:20px;">
+    {% if drives %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Title</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Company</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Salary</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Status</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for drive in drives %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.title }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.company.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.salary or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if not drive.is_approved %}
+                        <span style="color:orange;">Pending</span>
+                    {% elif drive.is_active %}
+                        <span style="color:green;">Active</span>
+                    {% else %}
+                        <span style="color:grey;">Closed</span>
+                    {% endif %}
+                </td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if not drive.is_approved %}
+                        <a href="/admin/drive/approve/{{ drive.id }}" style="color:green; margin-right:10px;">Approve</a>
+                        <a href="/admin/drive/reject/{{ drive.id }}" style="color:red;">Reject</a>
+                    {% else %}
+                        <span style="color:#aaa;">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No drives found.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top:20px;">
+    <a href="/admin/dashboard" style="color:#4a90e2;">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

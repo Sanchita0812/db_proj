@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="max-width:600px; margin:0 auto;">
+    <div class="card">
+        <h3>Edit Profile</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" value="{{ student.name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" value="{{ student.email }}" disabled
+                    style="background:#f5f5f5; cursor:not-allowed;">
+            </div>
+            <div class="form-group">
+                <label>Skills</label>
+                <input type="text" name="skills" value="{{ student.skills or '' }}"
+                    placeholder="e.g. Python, SQL, Communication">
+            </div>
+            <div class="form-group">
+                <label>Upload Resume (PDF)</label>
+                <input type="file" name="resume" accept=".pdf"
+                    style="padding:8px; border:1px solid #ccc; border-radius:6px; width:100%;">
+                {% if student.resume %}
+                    <p style="margin-top:6px; font-size:0.85rem; color:#555;">
+                        Current: <a href="/static/uploads/{{ student.resume }}" target="_blank"
+                            style="color:#4a90e2;">View Resume</a>
+                    </p>
+                {% endif %}
+            </div>
+            <button class="btn btn-student" type="submit">Save Changes</button>
+        </form>
+    </div>
+
+    <div style="margin-top:16px;">
+        <a href="/student/dashboard" style="color:#4a90e2;">← Back to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

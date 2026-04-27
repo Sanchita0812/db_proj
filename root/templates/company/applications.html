@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Applications for: {{ drive.title }}</h2>
+<p style="color:#666; margin-bottom:24px;">{{ drive.company.name }} · {{ drive.salary }}</p>
+
+<div class="card">
+    {% if applications %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Student Name</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Email</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Skills</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Resume</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Current Status</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Update Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.student.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.student.email }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.student.skills or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if app.student.resume %}
+                        <a href="/static/uploads/{{ app.student.resume }}" target="_blank" style="color:#2980b9;">View Resume</a>
+                    {% else %}
+                        <span style="color:#aaa;">Not uploaded</span>
+                    {% endif %}
+                </td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if app.status == 'Applied' %}
+                        <span style="color:#2980b9;">Applied</span>
+                    {% elif app.status == 'Shortlisted' %}
+                        <span style="color:orange;">Shortlisted</span>
+                    {% elif app.status == 'Selected' %}
+                        <span style="color:green;">Selected</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span style="color:red;">Rejected</span>
+                    {% endif %}
+                </td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    <form method="POST" action="/company/application/update/{{ app.id }}"
+                        style="display:flex; gap:8px; align-items:center;">
+                        <select name="status"
+                            style="padding:6px; border:1px solid #ccc; border-radius:5px; font-size:0.9rem;">
+                            <option value="Applied" {% if app.status == 'Applied' %}selected{% endif %}>Applied</option>
+                            <option value="Shortlisted" {% if app.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                            <option value="Selected" {% if app.status == 'Selected' %}selected{% endif %}>Selected</option>
+                            <option value="Rejected" {% if app.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                        </select>
+                        <button type="submit" class="btn btn-company"
+                            style="width:auto; padding:6px 14px; font-size:0.9rem;">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No applications yet for this drive.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top:20px;">
+    <a href="/company/dashboard" style="color:#4a90e2;">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

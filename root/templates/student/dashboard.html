@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Welcome, {{ student.name }}</h2>
+<p style="color:#666; margin-bottom:24px;">{{ student.email }}</p>
+
+{% if notifications %}
+<div style="background:#fff8e1; border:1px solid #ffc107; border-radius:8px; padding:16px; margin-bottom:24px;">
+    <p style="font-weight:600; margin-bottom:10px;">🔔 Application Updates</p>
+    {% for app in notifications %}
+    <div style="padding:6px 0; border-bottom:1px solid #ffe082; font-size:0.95rem;">
+        <strong>{{ app.drive.title }}</strong> at {{ app.drive.company.name }} —
+        {% if app.status == 'Shortlisted' %}
+            <span style="color:orange;">🟠 You have been Shortlisted!</span>
+        {% elif app.status == 'Selected' %}
+            <span style="color:green;">🟢 Congratulations! You have been Selected!</span>
+        {% elif app.status == 'Rejected' %}
+            <span style="color:red;">🔴 Unfortunately you were not selected.</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px;">
+    <div class="card" style="flex:1; min-width:150px; text-align:center;">
+        <p style="font-size:2rem; font-weight:bold; color:#27ae60;">{{ drives|length }}</p>
+        <p style="color:#666;">Open Drives</p>
+    </div>
+    <div class="card" style="flex:1; min-width:150px; text-align:center;">
+        <p style="font-size:2rem; font-weight:bold; color:#2980b9;">{{ my_applications|length }}</p>
+        <p style="color:#666;">Applied</p>
+    </div>
+</div>
+
+
+<div style="display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap;">
+    <a href="/student/profile/edit">
+        <button class="btn btn-student" style="width:auto; padding:10px 20px;">Edit Profile</button>
+    </a>
+    <a href="/student/applications">
+        <button class="btn btn-student" style="width:auto; padding:10px 20px; opacity:0.8;">My Applications</button>
+    </a>
+</div>
+
+
+<div class="card">
+    <h3 style="margin-bottom:16px;">Available Placement Drives</h3>
+    {% if drives %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Title</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Company</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Skills Required</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Salary</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for drive in drives %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.title }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.company.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.required_skills or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.salary or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if drive.id in applied_drive_ids %}
+                        <span style="color:green; font-weight:500;">Applied</span>
+                    {% else %}
+                        <a href="/student/apply/{{ drive.id }}">
+                            <button class="btn btn-student"
+                                style="width:auto; padding:6px 16px; font-size:0.9rem;">Apply</button>
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No placement drives available right now.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

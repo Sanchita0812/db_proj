@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="center-form">
+    <div class="card">
+        <h3>Student Registration</h3>
+        <form method="POST">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create password" required>
+            </div>
+            <div class="form-group">
+                <label>Skills</label>
+                <input type="text" name="skills" placeholder="e.g. Python, SQL, Communication">
+            </div>
+            <button class="btn btn-student" type="submit">Register</button>
+        </form>
+        <p class="link-text">Already registered? <a href="/student/login">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

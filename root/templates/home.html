@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align:center; margin-top: 60px;">
+    <h2 style="font-size: 2rem; margin-bottom: 10px;">Welcome to Placement Portal</h2>
+    <p style="color: #666; margin-bottom: 40px;">Login as your role to continue</p>
+
+    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+
+        <div class="card" style="width: 220px;">
+            <h3>Admin</h3>
+            <p style="color:#666; font-size:0.9rem; margin-bottom:16px;">Manage companies, students & drives</p>
+            <a href="/admin/login"><button class="btn btn-admin">Admin Login</button></a>
+        </div>
+
+        <div class="card" style="width: 220px;">
+            <h3>Company</h3>
+            <p style="color:#666; font-size:0.9rem; margin-bottom:16px;">Post drives & manage applications</p>
+            <a href="/company/login"><button class="btn btn-company">Company Login</button></a>
+            <a href="/company/register"><button class="btn btn-company" style="margin-top:8px; opacity:0.75;">Register</button></a>
+        </div>
+
+        <div class="card" style="width: 220px;">
+            <h3>Student</h3>
+            <p style="color:#666; font-size:0.9rem; margin-bottom:16px;">Apply for placement drives</p>
+            <a href="/student/login"><button class="btn btn-student">Student Login</button></a>
+            <a href="/student/register"><button class="btn btn-student" style="margin-top:8px; opacity:0.75;">Register</button></a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Applications</h2>
+<p style="color:#666; margin-bottom:24px;">Track all your placement drive applications here.</p>
+
+<div class="card">
+    {% if applications %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Drive Title</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Company</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Salary</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.drive.title }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.drive.company.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.drive.salary or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if app.status == 'Applied' %}
+                        <span style="color:#2980b9; font-weight:500;">Applied</span>
+                    {% elif app.status == 'Shortlisted' %}
+                        <span style="color:orange; font-weight:500;">Shortlisted</span>
+                    {% elif app.status == 'Selected' %}
+                        <span style="color:green; font-weight:500;">Selected</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span style="color:red; font-weight:500;">Rejected</span>
+                    {% else %}
+                        <span style="color:#666;">{{ app.status }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">You haven't applied to any drives yet.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top:20px;">
+    <a href="/student/dashboard" style="color:#4a90e2;">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="center-form">
+    <div class="card">
+        <h3>Student Login</h3>
+        <form method="POST">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="Enter email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+            <button class="btn btn-student" type="submit">Login</button>
+        </form>
+        <p class="link-text">New student? <a href="/student/register">Register here</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="max-width:600px; margin:0 auto;">
+    <div class="card">
+        <h3>Post New Placement Drive</h3>
+        <p style="color:#666; margin-bottom:20px;">Fill in the details below. The drive will be visible to students after admin approval.</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Job Title</label>
+                <input type="text" name="title" placeholder="e.g. Software Engineer" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="Describe the role, responsibilities..." rows="4"
+                    style="width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font-size:1rem; resize:vertical;"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Required Skills</label>
+                <input type="text" name="required_skills" placeholder="e.g. Python, SQL, Communication">
+            </div>
+            <div class="form-group">
+                <label>Salary / Package</label>
+                <input type="text" name="salary" placeholder="e.g. 6 LPA, 40,000/month">
+            </div>
+            <button class="btn btn-company" type="submit">Submit for Approval</button>
+        </form>
+    </div>
+
+    <div style="margin-top:16px;">
+        <a href="/company/dashboard" style="color:#4a90e2;">← Back to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

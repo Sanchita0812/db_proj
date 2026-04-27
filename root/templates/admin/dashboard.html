@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px; margin-top:20px;">
+    <div class="card" style="flex:1; min-width:150px; text-align:center;">
+        <p style="font-size:2rem; font-weight:bold; color:#2980b9;">{{ total_students }}</p>
+        <p style="color:#666;">Students</p>
+    </div>
+    <div class="card" style="flex:1; min-width:150px; text-align:center;">
+        <p style="font-size:2rem; font-weight:bold; color:#27ae60;">{{ total_companies }}</p>
+        <p style="color:#666;">Companies</p>
+    </div>
+    <div class="card" style="flex:1; min-width:150px; text-align:center;">
+        <p style="font-size:2rem; font-weight:bold; color:#8e44ad;">{{ total_drives }}</p>
+        <p style="color:#666;">Drives</p>
+    </div>
+    <div class="card" style="flex:1; min-width:150px; text-align:center;">
+        <p style="font-size:2rem; font-weight:bold; color:#e67e22;">{{ total_applications }}</p>
+        <p style="color:#666;">Applications</p>
+    </div>
+</div>
+
+
+<div style="display:flex; gap:12px; margin-bottom:30px; flex-wrap:wrap;">
+    <a href="/admin/students"><button class="btn btn-student" style="width:auto; padding:10px 20px;">View All Students</button></a>
+    <a href="/admin/companies"><button class="btn btn-company" style="width:auto; padding:10px 20px;">View All Companies</button></a>
+    <a href="/admin/drives"><button class="btn btn-admin" style="width:auto; padding:10px 20px;">View All Drives</button></a>
+    <a href="/admin/applications">
+    <button class="btn" style="width:auto; padding:10px 20px; background:#8e44ad; color:white;">View All Applications</button>
+</a>
+</div>
+
+
+<div class="card" style="margin-bottom:24px;">
+    <h3 style="margin-bottom:16px;"> Pending Company Approvals</h3>
+    {% if pending_companies %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Name</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Email</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Industry</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in pending_companies %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ company.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ company.email }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ company.industry }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    <a href="/admin/company/approve/{{ company.id }}" style="color:green; margin-right:10px;"> Approve</a>
+                    <a href="/admin/company/reject/{{ company.id }}" style="color:red;"> Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No pending approvals.</p>
+    {% endif %}
+</div>
+
+
+<div class="card">
+    <h3 style="margin-bottom:16px;"> Pending Drive Approvals</h3>
+    {% if pending_drives %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Title</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Company</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Salary</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for drive in pending_drives %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.title }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.company.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ drive.salary }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    <a href="/admin/drive/approve/{{ drive.id }}" style="color:green; margin-right:10px;"> Approve</a>
+                    <a href="/admin/drive/reject/{{ drive.id }}" style="color:red;"> Reject</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No pending drives.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

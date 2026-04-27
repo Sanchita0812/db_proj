@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>All Companies</h2>
+
+<div style="margin: 20px 0;">
+    <form method="GET" style="display:flex; gap:10px;">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search by name or industry"
+            style="padding:10px; border:1px solid #ccc; border-radius:6px; width:300px; font-size:1rem;">
+        <button type="submit" class="btn btn-company" style="width:auto; padding:10px 20px;">Search</button>
+        {% if search %}
+            <a href="/admin/companies"><button type="button" class="btn" style="width:auto; padding:10px 20px; background:#ccc;">Clear</button></a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="card">
+    {% if companies %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Name</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Email</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Industry</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Status</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    <a href="/admin/company/{{ company.id }}" style="color:#2980b9; text-decoration:none;">
+                        {{ company.name }}
+                    </a>
+                </td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ company.email }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ company.industry or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if company.is_blacklisted %}
+                        <span style="color:red;">Blacklisted</span>
+                    {% elif company.is_approved %}
+                        <span style="color:green;">Approved</span>
+                    {% else %}
+                        <span style="color:orange;">Pending</span>
+                    {% endif %}
+                </td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if not company.is_approved and not company.is_blacklisted %}
+                        <a href="/admin/company/approve/{{ company.id }}" style="color:green; margin-right:10px;">Approve</a>
+                    {% endif %}
+                    {% if not company.is_blacklisted %}
+                        <a href="/admin/company/blacklist/{{ company.id }}" style="color:orange; margin-right:10px;">Blacklist</a>
+                    {% endif %}
+                    <a href="/admin/company/delete/{{ company.id }}" style="color:red;"
+                        onclick="return confirm('Delete this company?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No companies found.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top:20px;">
+    <a href="/admin/dashboard" style="color:#4a90e2;">← Back to Dashboard</a>
+</div>
+
+{% endblock %}

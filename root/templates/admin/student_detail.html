@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Student Profile</h2>
+
+
+<div class="card" style="margin-bottom:24px;">
+    <table style="width:100%; border-collapse:collapse;">
+        <tr>
+            <td style="padding:10px; font-weight:500; color:#555; width:150px;">Name</td>
+            <td style="padding:10px;">{{ student.name }}</td>
+        </tr>
+        <tr style="background:#fafafa;">
+            <td style="padding:10px; font-weight:500; color:#555;">Email</td>
+            <td style="padding:10px;">{{ student.email }}</td>
+        </tr>
+        <tr>
+            <td style="padding:10px; font-weight:500; color:#555;">Skills</td>
+            <td style="padding:10px;">{{ student.skills or '—' }}</td>
+        </tr>
+        <tr style="background:#fafafa;">
+            <td style="padding:10px; font-weight:500; color:#555;">Resume</td>
+            <td style="padding:10px;">
+                {% if student.resume %}
+                    <a href="/static/uploads/{{ student.resume }}" target="_blank" style="color:#2980b9;">View Resume</a>
+                {% else %}
+                    Not uploaded
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td style="padding:10px; font-weight:500; color:#555;">Status</td>
+            <td style="padding:10px;">
+                {% if student.is_blacklisted %}
+                    <span style="color:red;">Blacklisted</span>
+                {% else %}
+                    <span style="color:green;">Active</span>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+
+<div class="card">
+    <h3 style="margin-bottom:16px;">Application History</h3>
+    {% if applications %}
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#f5f5f5;">
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Drive</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Company</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Salary</th>
+                <th style="padding:10px; text-align:left; border-bottom:1px solid #ddd;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.drive.title }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.drive.company.name }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">{{ app.drive.salary or '—' }}</td>
+                <td style="padding:10px; border-bottom:1px solid #eee;">
+                    {% if app.status == 'Applied' %}
+                        <span style="color:#2980b9;">Applied</span>
+                    {% elif app.status == 'Shortlisted' %}
+                        <span style="color:orange;">Shortlisted</span>
+                    {% elif app.status == 'Selected' %}
+                        <span style="color:green;">Selected</span>
+                    {% elif app.status == 'Rejected' %}
+                        <span style="color:red;">Rejected</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="color:#666;">No applications found for this student.</p>
+    {% endif %}
+</div>
+
+<div style="margin-top:20px; display:flex; gap:16px;">
+    {% if not student.is_blacklisted %}
+        <a href="/admin/student/blacklist/{{ student.id }}" style="color:orange;"> Blacklist Student</a>
+    {% endif %}
+    <a href="/admin/student/delete/{{ student.id }}"
+        onclick="return confirm('Delete this student?')" style="color:red;"> Delete Student</a>
+    <a href="/admin/students" style="color:#4a90e2;">← Back to Students</a>
+</div>
+
+{% endblock %}
